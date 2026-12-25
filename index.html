@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRENDARA — Dashboard Analisis Forex &amp; Saham</title>
+<meta name="description" content="Dashboard analisis teknikal forex dan saham: chart, RSI, MACD, moving average, skor sinyal probabilitas, dan kalkulator risiko. Bukan jaminan profit.">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">T</span>
+    <div>
+      <h1>TRENDARA</h1>
+      <p>Analisis teknikal forex &amp; saham</p>
+    </div>
+  </div>
+  <span class="badge badge-warn">Bukan saran keuangan</span>
+</header>
+
+<div class="disclaimer-strip" role="note">
+  ⚠️ Ini alat analisis teknikal berbasis probabilitas, <strong>bukan prediksi pasti dan bukan jaminan profit</strong>.
+  Keputusan trading sepenuhnya tanggung jawabmu.
+</div>
+
+<main class="layout">
+  <section class="card watchlist" aria-label="Daftar instrumen">
+    <h2>Watchlist</h2>
+    <p class="hint">Forex: kurs referensi harian ECB via Frankfurter (data nyata, bukan tick real-time).
+    Saham: <span class="tag tag-demo">DEMO</span> data contoh, bukan harga pasar.</p>
+    <div id="watchlist" class="watch-grid"></div>
+    <p id="data-status" class="status" aria-live="polite">Memuat data…</p>
+    <button id="retry-btn" class="btn btn-ghost" hidden>Coba lagi</button>
+  </section>
+
+  <section class="card chart-card" aria-label="Chart harga">
+    <div class="chart-head">
+      <div>
+        <h2 id="inst-name">EUR/USD</h2>
+        <p id="inst-meta" class="hint">—</p>
+      </div>
+      <div class="price-box">
+        <span id="inst-price" class="price">—</span>
+        <span id="inst-change" class="change">—</span>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chart" aria-label="Grafik harga dengan MA20, MA50, support dan resistance"></canvas>
+    </div>
+    <div class="legend">
+      <span><i class="sw sw-price"></i>Harga</span>
+      <span><i class="sw sw-ma20"></i>MA20</span>
+      <span><i class="sw sw-ma50"></i>MA50</span>
+      <span><i class="sw sw-sr"></i>Support / Resistance</span>
+    </div>
+  </section>
+
+  <section class="card signal-card" aria-label="Skor sinyal">
+    <h2>Skor Sinyal Probabilitas</h2>
+    <div class="signal-main">
+      <span id="signal-label" class="signal-label netral">—</span>
+      <span id="signal-score" class="signal-score">skor —</span>
+    </div>
+    <div class="meter" aria-hidden="true"><div id="meter-fill"></div><div class="meter-mid"></div></div>
+    <ul id="signal-reasons" class="reasons"></ul>
+    <p class="hint">Skor −100 (jual kuat) s.d. +100 (beli kuat) dari gabungan indikator di bawah.
+    Skor tinggi ≠ pasti naik.</p>
+  </section>
+
+  <section class="card indicators" aria-label="Indikator teknikal">
+    <h2>Indikator</h2>
+    <dl class="ind-grid">
+      <div><dt>RSI (14)</dt><dd id="ind-rsi">—</dd></div>
+      <div><dt>MACD</dt><dd id="ind-macd">—</dd></div>
+      <div><dt>MA20</dt><dd id="ind-ma20">—</dd></div>
+      <div><dt>MA50</dt><dd id="ind-ma50">—</dd></div>
+      <div><dt>Support</dt><dd id="ind-support">—</dd></div>
+      <div><dt>Resistance</dt><dd id="ind-resistance">—</dd></div>
+    </dl>
+  </section>
+
+  <section class="card risk" aria-label="Kalkulator risiko">
+    <h2>Kalkulator Risiko &amp; Ukuran Posisi</h2>
+    <form id="risk-form" class="form-grid">
+      <label>Modal (Rp)<input id="rk-modal" type="number" inputmode="decimal" min="0" step="any" value="10000000" required></label>
+      <label>Risiko per trade (%)<input id="rk-risk" type="number" inputmode="decimal" min="0" step="any" value="1" required></label>
+      <label>Harga entry<input id="rk-entry" type="number" inputmode="decimal" min="0" step="any" required></label>
+      <label>Stop loss<input id="rk-sl" type="number" inputmode="decimal" min="0" step="any" required></label>
+      <label>Take profit (opsional)<input id="rk-tp" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>Jenis instrumen
+        <select id="rk-type">
+          <option value="forex">Forex (lot standar 100.000 unit)</option>
+          <option value="saham">Saham IDX (1 lot = 100 lembar)</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary">Hitung</button>
+    </form>
+    <div id="risk-result" class="risk-result" aria-live="polite">Isi entry &amp; stop loss, lalu tekan Hitung.</div>
+    <p class="hint">Penyederhanaan: nilai pergerakan harga dianggap dalam mata uang modal.
+    Untuk forex lintas mata uang, sesuaikan dengan nilai pip broker-mu.</p>
+  </section>
+
+  <section class="card ai" aria-label="Panel AI">
+    <h2>Panel AI (Endpoint Milikmu Sendiri)</h2>
+    <p class="hint">Website ini <strong>tidak terhubung langsung ke Muse</strong> — token Muse bukan API key
+    dan tidak bisa ditempel ke website. Panel ini hanya memanggil endpoint AI
+    <em>OpenAI-compatible</em> milikmu sendiri (mis. Gemini/Groq/OpenRouter lewat gateway-mu).
+    Konfigurasi tersimpan lokal di browser ini saja.</p>
+    <p class="warn">⚠️ Jangan pakai API key utama di situs publik. Siapa pun yang membuka halaman bisa
+    membaca key yang tersimpan/dipakai di browser. Pakai key khusus berkuota kecil.</p>
+    <form id="ai-form" class="form-grid">
+      <label>Base URL endpoint<input id="ai-url" type="url" placeholder="https://api.contoh.com/v1" autocomplete="off"></label>
+      <label>Model<input id="ai-model" type="text" placeholder="nama-model" autocomplete="off"></label>
+      <label>API key<input id="ai-key" type="password" placeholder="sk-…" autocomplete="off"></label>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">Simpan lokal</button>
+        <button type="button" id="ai-clear" class="btn btn-ghost">Hapus</button>
+        <button type="button" id="ai-ask" class="btn btn-ghost">Minta ringkasan AI</button>
+      </div>
+    </form>
+    <p id="ai-status" class="status" aria-live="polite"></p>
+    <div id="ai-result" class="ai-result"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Disclaimer:</strong> TRENDARA adalah alat bantu analisis teknikal untuk edukasi.
+  Data forex adalah kurs referensi harian ECB (Frankfurter API), bukan harga eksekusi broker.
+  Data saham berlabel DEMO adalah data contoh hasil generate, bukan harga pasar.
+  Tidak ada indikator yang bisa memprediksi pasar secara pasti; trading forex &amp; saham berisiko
+  kehilangan modal. Ini bukan saran keuangan, bukan rekomendasi beli/jual.</p>
+  <p>TRENDARA · vanilla HTML/CSS/JS · tanpa build step</p>
+</footer>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

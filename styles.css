@@ -1,0 +1,140 @@
+:root{
+  --bg:#0b0e14; --card:#121722; --card2:#171e2c; --line:#232c3f;
+  --text:#e8ecf4; --muted:#93a0b8; --accent:#2dd4bf; --up:#34d399;
+  --down:#f87171; --warn:#fbbf24; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5; padding:0 14px calc(20px + env(safe-area-inset-bottom));
+}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  max-width:1180px; margin:0 auto; padding:16px 2px 10px;
+}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.logo{
+  width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center;
+  background:linear-gradient(135deg,#0f766e,var(--accent)); color:#04211c;
+  font-weight:800; font-size:24px; border-radius:12px;
+}
+.brand h1{margin:0; font-size:22px; letter-spacing:.14em}
+.brand p{margin:0; color:var(--muted); font-size:13px}
+.badge{font-size:12px; padding:5px 10px; border-radius:999px; white-space:nowrap}
+.badge-warn{background:rgba(251,191,36,.14); color:var(--warn); border:1px solid rgba(251,191,36,.4)}
+.disclaimer-strip{
+  max-width:1180px; margin:4px auto 14px; padding:10px 14px; font-size:13.5px;
+  background:rgba(251,191,36,.08); border:1px solid rgba(251,191,36,.35);
+  border-radius:var(--radius); color:#fde68a;
+}
+.layout{
+  max-width:1180px; margin:0 auto; display:grid; gap:14px;
+  grid-template-columns:1fr;
+  grid-template-areas:"watch" "chart" "signal" "ind" "risk" "ai";
+}
+.watchlist{grid-area:watch}.chart-card{grid-area:chart}.signal-card{grid-area:signal}
+.indicators{grid-area:ind}.risk{grid-area:risk}.ai{grid-area:ai}
+.card{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:16px; min-width:0;
+}
+.card h2{margin:0 0 10px; font-size:16px; letter-spacing:.02em}
+.hint{color:var(--muted); font-size:13px; margin:6px 0}
+.warn{color:#fde68a; font-size:13px; background:rgba(251,191,36,.08);
+  border:1px solid rgba(251,191,36,.3); border-radius:10px; padding:8px 10px}
+.status{color:var(--muted); font-size:13px; min-height:1.2em}
+.status.error{color:var(--down)}
+.tag{font-size:10.5px; font-weight:700; padding:2px 6px; border-radius:6px; letter-spacing:.06em}
+.tag-demo{background:rgba(251,191,36,.18); color:var(--warn)}
+.tag-real{background:rgba(45,212,191,.15); color:var(--accent)}
+
+.watch-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:8px}
+.watch-item{
+  text-align:left; background:var(--card2); color:var(--text); cursor:pointer;
+  border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-height:44px;
+  font:inherit;
+}
+.watch-item:hover{border-color:var(--accent)}
+.watch-item.active{border-color:var(--accent); outline:1px solid var(--accent)}
+.watch-item .sym{font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:6px}
+.watch-item .px{display:block; margin-top:2px; font-variant-numeric:tabular-nums}
+.watch-item .chg{font-size:12.5px; font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+
+.chart-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:nowrap}
+@media (max-width:639px){ .price{font-size:20px} .chart-head h2{font-size:18px} }
+.chart-head h2{margin-bottom:2px; font-size:20px}
+.price-box{text-align:right}
+.price{display:block; font-size:24px; font-weight:800; font-variant-numeric:tabular-nums}
+.change{font-size:13.5px; font-variant-numeric:tabular-nums}
+.chart-wrap{width:100%; height:300px; margin-top:8px}
+#chart{width:100%; height:100%; display:block}
+.legend{display:flex; flex-wrap:wrap; gap:14px; color:var(--muted); font-size:12.5px; margin-top:8px}
+.sw{display:inline-block; width:16px; height:3px; border-radius:2px; vertical-align:middle; margin-right:5px}
+.sw-price{background:#e8ecf4}.sw-ma20{background:#38bdf8}.sw-ma50{background:#f59e0b}
+.sw-sr{background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 8px)}
+
+.signal-main{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+.signal-label{font-size:28px; font-weight:800; letter-spacing:.02em}
+.signal-label.beli{color:var(--up)} .signal-label.jual{color:var(--down)} .signal-label.netral{color:var(--warn)}
+.signal-score{color:var(--muted); font-variant-numeric:tabular-nums}
+.meter{position:relative; height:10px; border-radius:999px; margin:12px 0;
+  background:linear-gradient(90deg,var(--down),#3a4358 50%,var(--up)); overflow:hidden}
+#meter-fill{position:absolute; top:0; bottom:0; background:rgba(255,255,255,.9); transition:all .4s}
+.meter-mid{position:absolute; left:50%; top:0; bottom:0; width:2px; background:var(--bg)}
+.reasons{margin:8px 0; padding-left:18px; font-size:14px}
+.reasons li{margin:3px 0}
+
+.ind-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin:0}
+.ind-grid div{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:10px 12px}
+.ind-grid dt{color:var(--muted); font-size:12.5px}
+.ind-grid dd{margin:2px 0 0; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+
+.form-grid{display:grid; gap:10px; grid-template-columns:1fr}
+.form-grid label{display:grid; gap:4px; font-size:13.5px; color:var(--muted)}
+input,select{
+  background:var(--card2); color:var(--text); border:1px solid var(--line);
+  border-radius:10px; padding:11px 12px; font:inherit; min-height:44px; width:100%;
+}
+input:focus,select:focus{outline:2px solid var(--accent); outline-offset:1px}
+.btn{
+  border:1px solid var(--line); background:var(--card2); color:var(--text);
+  border-radius:10px; padding:11px 16px; font:inherit; font-weight:600;
+  cursor:pointer; min-height:44px;
+}
+.btn-primary{background:var(--accent); color:#04211c; border-color:var(--accent)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-row{display:flex; flex-wrap:wrap; gap:8px}
+.risk-result{
+  margin-top:12px; background:var(--card2); border:1px solid var(--line);
+  border-radius:12px; padding:12px 14px; font-size:14.5px; font-variant-numeric:tabular-nums;
+}
+.risk-result b{color:var(--accent)}
+.ai-result{white-space:pre-wrap; font-size:14px; margin-top:8px}
+.ai-result:empty{display:none}
+footer{max-width:1180px; margin:18px auto 0; color:var(--muted); font-size:13px}
+footer p{margin:8px 0}
+
+@media (min-width:640px){
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid .btn,.form-grid .btn-row{grid-column:1/-1}
+  .chart-wrap{height:340px}
+}
+@media (min-width:960px){
+  .layout{
+    grid-template-columns:300px 1fr 1fr;
+    grid-template-areas:
+      "watch chart chart"
+      "watch signal ind"
+      "risk risk ai";
+  }
+  .watch-grid{grid-template-columns:1fr}
+  .chart-wrap{height:360px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .chart-wrap{height:240px}
+  .brand h1{font-size:18px}
+  .logo{width:36px;height:36px;flex-basis:36px;font-size:19px}
+}
