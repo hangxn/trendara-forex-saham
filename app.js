@@ -336,6 +336,21 @@ if (typeof document !== "undefined") {
 
   /* panel AI: konfigurasi endpoint milik user, tersimpan lokal saja */
   const AI_KEY = "trendara-ai-config";
+  const AI_PRESETS = {
+    openrouter: { url: "https://openrouter.ai/api/v1", model: "nvidia/nemotron-3.5-lightning:free" },
+    groq: { url: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
+    gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.5-flash" },
+  };
+  document.querySelectorAll("[data-ai-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = AI_PRESETS[btn.dataset.aiPreset];
+      if (!p) return;
+      $("ai-url").value = p.url; $("ai-model").value = p.model;
+      $("ai-status").textContent = "Preset " + btn.dataset.aiPreset +
+        " terisi. Tempel API key milikmu, tekan Simpan lokal, lalu Minta ringkasan AI.";
+      $("ai-key").focus();
+    });
+  });
   function loadAIConfig() {
     try {
       const c = JSON.parse(localStorage.getItem(AI_KEY) || "{}");

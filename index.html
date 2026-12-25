@@ -109,6 +109,14 @@
     Konfigurasi tersimpan lokal di browser ini saja.</p>
     <p class="warn">⚠️ Jangan pakai API key utama di situs publik. Siapa pun yang membuka halaman bisa
     membaca key yang tersimpan/dipakai di browser. Pakai key khusus berkuota kecil.</p>
+    <div class="btn-row" aria-label="Preset endpoint AI">
+      <button type="button" class="btn btn-ghost" data-ai-preset="openrouter">Preset OpenRouter (gratis)</button>
+      <button type="button" class="btn btn-ghost" data-ai-preset="groq">Preset Groq</button>
+      <button type="button" class="btn btn-ghost" data-ai-preset="gemini">Preset Gemini</button>
+    </div>
+    <p class="hint">Tap preset untuk mengisi Base URL + model, lalu tempel API key milikmu sendiri
+    (key yang sama dengan yang kamu masukkan ke FreeLLMAPI), tekan Simpan lokal, lalu Minta ringkasan AI.
+    Key tidak pernah dikirim ke chat/server TRENDARA — hanya ke endpoint pilihanmu dari browser ini.</p>
     <form id="ai-form" class="form-grid">
       <label>Base URL endpoint<input id="ai-url" type="url" placeholder="https://api.contoh.com/v1" autocomplete="off"></label>
       <label>Model<input id="ai-model" type="text" placeholder="nama-model" autocomplete="off"></label>
