@@ -3,143 +3,408 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TRENDARA — Dashboard Analisis Forex &amp; Saham</title>
-<meta name="description" content="Dashboard analisis teknikal forex dan saham: chart, RSI, MACD, moving average, skor sinyal probabilitas, dan kalkulator risiko. Bukan jaminan profit.">
-<link rel="stylesheet" href="styles.css?v=1">
+<title>TRENDARA — Meja Analisis Forex &amp; Saham</title>
+<meta name="description" content="TRENDARA: meja analisis teknikal forex dan saham berbahasa Indonesia. Chart lilin, RSI, MACD, Bollinger, rezim tren, uji strategi, korelasi, kalkulator risiko, dan impor CSV. Bukan saran keuangan.">
+<meta name="theme-color" content="#081213">
+<meta property="og:title" content="TRENDARA — Meja Analisis Forex &amp; Saham">
+<meta property="og:description" content="Bongkar gerakan pasar dengan chart, statistik, uji strategi, dan korelasi. Data ECB harian, snapshot IDX, impor CSV.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/SpaceGrotesk-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
+<a class="skip-link" href="#meja">Lewati ke meja pasar</a>
+
 <header class="topbar">
-  <div class="brand">
-    <span class="logo" aria-hidden="true">T</span>
-    <div>
-      <h1>TRENDARA</h1>
-      <p>Analisis teknikal forex &amp; saham</p>
-    </div>
+  <div class="topbar__inner">
+    <a class="brand" href="#meja" aria-label="TRENDARA — kembali ke meja analisis">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="9" fill="#102628"/>
+        <path d="M10 14h28M24 14v23" stroke="#d9f56b" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M9 36l8-8 6 4 10-11 6 3" fill="none" stroke="#f1eee2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">TRENDARA</span>
+        <span class="brand__tag">meja analisis teknikal</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#meja">Meja</a>
+      <a href="#pasar">Peta pasar</a>
+      <a href="#anatomi">Anatomi</a>
+      <a href="#korelasi">Korelasi</a>
+      <a href="#risiko">Risiko</a>
+      <a href="#metodologi">Metode</a>
+    </nav>
+    <span class="pill pill--warn">Bukan saran keuangan</span>
   </div>
-  <span class="badge badge-warn">Bukan saran keuangan</span>
 </header>
 
-<div class="disclaimer-strip" role="note">
-  ⚠️ Ini alat analisis teknikal berbasis probabilitas, <strong>bukan prediksi pasti dan bukan jaminan profit</strong>.
-  Keputusan trading sepenuhnya tanggung jawabmu.
+<div class="tape" aria-label="Pita harga instrumen">
+  <div class="tape__viewport">
+    <div id="ticker-track" class="tape__track"></div>
+  </div>
 </div>
 
-<main class="layout">
-  <section class="card watchlist" aria-label="Daftar instrumen">
-    <h2>Watchlist</h2>
-    <p class="hint">Forex: kurs referensi harian ECB via Frankfurter (data nyata, bukan tick real-time).
-    Saham: <span class="tag tag-demo">DEMO</span> data contoh, bukan harga pasar.</p>
-    <div id="watchlist" class="watch-grid"></div>
-    <p id="data-status" class="status" aria-live="polite">Memuat data…</p>
-    <button id="retry-btn" class="btn btn-ghost" hidden>Coba lagi</button>
-  </section>
-
-  <section class="card chart-card" aria-label="Chart harga">
-    <div class="chart-head">
+<main id="meja">
+  <section class="desk" aria-labelledby="desk-title">
+    <div class="desk__head">
       <div>
-        <h2 id="inst-name">EUR/USD</h2>
-        <p id="inst-meta" class="hint">—</p>
+        <p class="kicker">Ruang analisis · data harian</p>
+        <h1 id="desk-title">Pasar dibaca dengan angka, <span class="serif">bukan firasat.</span></h1>
       </div>
-      <div class="price-box">
-        <span id="inst-price" class="price">—</span>
-        <span id="inst-change" class="change">—</span>
+      <div class="desk__meta">
+        <p id="data-status" class="status" role="status" aria-live="polite">Memuat data…</p>
+        <button id="retry-btn" class="btn btn--tiny" type="button" hidden>Coba muat ulang</button>
+        <p id="data-meta" class="desk__updated">—</p>
       </div>
     </div>
-    <div class="chart-wrap">
-      <canvas id="chart" aria-label="Grafik harga dengan MA20, MA50, support dan resistance"></canvas>
-    </div>
-    <div class="legend">
-      <span><i class="sw sw-price"></i>Harga</span>
-      <span><i class="sw sw-ma20"></i>MA20</span>
-      <span><i class="sw sw-ma50"></i>MA50</span>
-      <span><i class="sw sw-sr"></i>Support / Resistance</span>
-    </div>
-  </section>
 
-  <section class="card signal-card" aria-label="Skor sinyal">
-    <h2>Skor Sinyal Probabilitas</h2>
-    <div class="signal-main">
-      <span id="signal-label" class="signal-label netral">—</span>
-      <span id="signal-score" class="signal-score">skor —</span>
-    </div>
-    <div class="meter" aria-hidden="true"><div id="meter-fill"></div><div class="meter-mid"></div></div>
-    <ul id="signal-reasons" class="reasons"></ul>
-    <p class="hint">Skor −100 (jual kuat) s.d. +100 (beli kuat) dari gabungan indikator di bawah.
-    Skor tinggi ≠ pasti naik.</p>
-  </section>
-
-  <section class="card indicators" aria-label="Indikator teknikal">
-    <h2>Indikator</h2>
-    <dl class="ind-grid">
-      <div><dt>RSI (14)</dt><dd id="ind-rsi">—</dd></div>
-      <div><dt>MACD</dt><dd id="ind-macd">—</dd></div>
-      <div><dt>MA20</dt><dd id="ind-ma20">—</dd></div>
-      <div><dt>MA50</dt><dd id="ind-ma50">—</dd></div>
-      <div><dt>Support</dt><dd id="ind-support">—</dd></div>
-      <div><dt>Resistance</dt><dd id="ind-resistance">—</dd></div>
-    </dl>
-  </section>
-
-  <section class="card risk" aria-label="Kalkulator risiko">
-    <h2>Kalkulator Risiko &amp; Ukuran Posisi</h2>
-    <form id="risk-form" class="form-grid">
-      <label>Modal (Rp)<input id="rk-modal" type="number" inputmode="decimal" min="0" step="any" value="10000000" required></label>
-      <label>Risiko per trade (%)<input id="rk-risk" type="number" inputmode="decimal" min="0" step="any" value="1" required></label>
-      <label>Harga entry<input id="rk-entry" type="number" inputmode="decimal" min="0" step="any" required></label>
-      <label>Stop loss<input id="rk-sl" type="number" inputmode="decimal" min="0" step="any" required></label>
-      <label>Take profit (opsional)<input id="rk-tp" type="number" inputmode="decimal" min="0" step="any"></label>
-      <label>Jenis instrumen
-        <select id="rk-type">
-          <option value="forex">Forex (lot standar 100.000 unit)</option>
-          <option value="saham">Saham IDX (1 lot = 100 lembar)</option>
-        </select>
-      </label>
-      <button type="submit" class="btn btn-primary">Hitung</button>
-    </form>
-    <div id="risk-result" class="risk-result" aria-live="polite">Isi entry &amp; stop loss, lalu tekan Hitung.</div>
-    <p class="hint">Penyederhanaan: nilai pergerakan harga dianggap dalam mata uang modal.
-    Untuk forex lintas mata uang, sesuaikan dengan nilai pip broker-mu.</p>
-  </section>
-
-  <section class="card ai" aria-label="Panel AI">
-    <h2>Panel AI (Endpoint Milikmu Sendiri)</h2>
-    <p class="hint">Website ini <strong>tidak terhubung langsung ke Muse</strong> — token Muse bukan API key
-    dan tidak bisa ditempel ke website. Panel ini hanya memanggil endpoint AI
-    <em>OpenAI-compatible</em> milikmu sendiri (mis. Gemini/Groq lewat gateway-mu).
-    Konfigurasi tersimpan lokal di browser ini saja.</p>
-    <p class="warn">⚠️ Jangan pakai API key utama di situs publik. Siapa pun yang membuka halaman bisa
-    membaca key yang tersimpan/dipakai di browser. Pakai key khusus berkuota kecil.</p>
-    <div class="btn-row" aria-label="Preset endpoint AI">
-      <button type="button" class="btn btn-ghost" data-ai-preset="groq">Preset Groq</button>
-      <button type="button" class="btn btn-ghost" data-ai-preset="gemini">Preset Gemini</button>
-    </div>
-    <p class="hint">Tap preset untuk mengisi Base URL + model, lalu tempel API key milikmu sendiri
-    (key yang sama dengan yang kamu masukkan ke FreeLLMAPI), tekan Simpan lokal, lalu Minta ringkasan AI.
-    Key tidak pernah dikirim ke chat/server TRENDARA — hanya ke endpoint pilihanmu dari browser ini.</p>
-    <form id="ai-form" class="form-grid">
-      <label>Base URL endpoint<input id="ai-url" type="url" placeholder="https://api.contoh.com/v1" autocomplete="off"></label>
-      <label>Model<input id="ai-model" type="text" placeholder="nama-model" autocomplete="off"></label>
-      <label>API key<input id="ai-key" type="password" placeholder="sk-…" autocomplete="off"></label>
-      <div class="btn-row">
-        <button type="submit" class="btn btn-primary">Simpan lokal</button>
-        <button type="button" id="ai-clear" class="btn btn-ghost">Hapus</button>
-        <button type="button" id="ai-ask" class="btn btn-ghost">Minta ringkasan AI</button>
+    <div class="shelf">
+      <div class="shelf__bar">
+        <h2 class="shelf__title">Watchlist</h2>
+        <div class="seg seg--filter" id="watch-filter" role="group" aria-label="Filter watchlist">
+          <button type="button" data-filter="all" class="is-active" aria-pressed="true">Semua</button>
+          <button type="button" data-filter="forex" aria-pressed="false">Valas</button>
+          <button type="button" data-filter="idx" aria-pressed="false">Saham IDX</button>
+        </div>
+        <button id="open-import" class="btn btn--ghost btn--sm" type="button">Impor CSV</button>
       </div>
-    </form>
-    <p id="ai-status" class="status" aria-live="polite"></p>
-    <div id="ai-result" class="ai-result"></div>
+      <div id="watchlist" class="watch-grid" role="group" aria-label="Daftar instrumen"></div>
+    </div>
+
+    <div class="cockpit">
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <header class="chart-head">
+          <div class="chart-id">
+            <div class="chart-title-row">
+              <h2 id="chart-title">EUR/USD</h2>
+              <span id="inst-badge" class="badge">—</span>
+            </div>
+            <p id="inst-name" class="chart-sub">—</p>
+          </div>
+          <div class="price-box">
+            <span id="inst-price" class="price">—</span>
+            <span id="inst-change" class="change">—</span>
+          </div>
+        </header>
+
+        <div class="chart-toolbar">
+          <div class="seg seg--range" id="range-group" role="group" aria-label="Rentang waktu">
+            <button type="button" data-bars="22" aria-pressed="false">1B</button>
+            <button type="button" data-bars="66" aria-pressed="false">3B</button>
+            <button type="button" data-bars="132" aria-pressed="true">6B</button>
+            <button type="button" data-bars="252" aria-pressed="false">1T</button>
+            <button type="button" data-bars="9999" aria-pressed="false">2T</button>
+          </div>
+          <div class="toggles" aria-label="Overlay chart">
+            <label class="toggle"><input type="checkbox" id="ov-ma20" checked><span>MA20</span></label>
+            <label class="toggle"><input type="checkbox" id="ov-ma50" checked><span>MA50</span></label>
+            <label class="toggle"><input type="checkbox" id="ov-bb" checked><span>BB</span></label>
+            <label class="toggle"><input type="checkbox" id="ov-sr" checked><span>S/R</span></label>
+          </div>
+        </div>
+
+        <div class="chart-wrap" id="chart-wrap">
+          <div id="chart-host" class="chart-host" role="img" aria-label="Chart harga"></div>
+          <div id="chart-tip" class="chart-tip" hidden></div>
+        </div>
+        <div class="chart-foot">
+          <ul id="chart-legend" class="legend" aria-label="Legenda chart"></ul>
+          <span id="chart-range-meta" class="chart-meta">—</span>
+        </div>
+      </section>
+
+      <aside class="panel signal-panel" aria-labelledby="signal-title">
+        <header class="panel__head">
+          <div>
+            <p class="kicker">Skor komposit · −100 s.d. +100</p>
+            <h2 id="signal-title">Sinyal teknikal</h2>
+          </div>
+          <span id="signal-strength" class="badge badge--muted">—</span>
+        </header>
+        <div class="signal-top">
+          <div class="signal-gauge" id="signal-gauge" aria-hidden="true"></div>
+          <div class="signal-readout">
+            <span id="signal-label" class="signal-label">—</span>
+            <span id="signal-score" class="signal-score">—</span>
+            <span id="signal-votes" class="signal-votes">—</span>
+          </div>
+        </div>
+        <ul id="signal-factors" class="factors"></ul>
+        <p class="fine">Skor ini heuristik transparan dari 6 komponen, <strong>bukan probabilitas</strong> dan bukan jaminan arah harga.</p>
+      </aside>
+    </div>
+
+    <section class="diagnosis" aria-labelledby="diagnosis-title">
+      <header class="section-head">
+        <p class="kicker">Pembacaan mesin</p>
+        <h2 id="diagnosis-title">Diagnosis <span id="diag-sym">EUR/USD</span></h2>
+      </header>
+      <div class="diag-grid">
+        <article class="diag">
+          <span class="diag__label">Rezim tren</span>
+          <strong id="diag-trend">—</strong>
+          <p id="diag-trend-note">—</p>
+        </article>
+        <article class="diag">
+          <span class="diag__label">Momentum</span>
+          <strong id="diag-mom">—</strong>
+          <p id="diag-mom-note">—</p>
+        </article>
+        <article class="diag">
+          <span class="diag__label">Volatilitas</span>
+          <strong id="diag-vol">—</strong>
+          <p id="diag-vol-note">—</p>
+        </article>
+        <article class="diag">
+          <span class="diag__label">Posisi rentang 1T</span>
+          <strong id="diag-range">—</strong>
+          <p id="diag-range-note">—</p>
+        </article>
+      </div>
+      <div class="thesis">
+        <span class="thesis__tag">Catatan</span>
+        <p id="narrative">—</p>
+      </div>
+    </section>
+  </section>
+
+  <section id="pasar" class="section" aria-labelledby="pasar-title">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="kicker">Semua instrumen</p>
+        <h2 id="pasar-title">Peta pasar</h2>
+      </div>
+      <p id="breadth" class="section-note">—</p>
+    </header>
+    <div class="panel table-panel">
+      <div class="table-scroll">
+        <table id="market-table" class="market-table">
+          <caption class="sr-only">Ringkasan harga, return, indikator, dan sinyal untuk semua instrumen</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button type="button" class="th-btn" data-sort="sym">Instrumen</button></th>
+              <th scope="col" class="num" aria-sort="none"><button type="button" class="th-btn" data-sort="price">Harga</button></th>
+              <th scope="col" class="num" aria-sort="none"><button type="button" class="th-btn" data-sort="r1">1H</button></th>
+              <th scope="col" class="num" aria-sort="none"><button type="button" class="th-btn" data-sort="r1m">1B</button></th>
+              <th scope="col" class="num" aria-sort="none"><button type="button" class="th-btn" data-sort="r3m">3B</button></th>
+              <th scope="col" class="num" aria-sort="none"><button type="button" class="th-btn" data-sort="r1y">1T</button></th>
+              <th scope="col" class="num" aria-sort="none"><button type="button" class="th-btn" data-sort="rsi">RSI</button></th>
+              <th scope="col" class="num" aria-sort="none"><button type="button" class="th-btn" data-sort="vol">Vol 20H</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="th-btn" data-sort="score">Sinyal</button></th>
+              <th scope="col" class="num"><span class="sr-only">Aksi</span></th>
+            </tr>
+          </thead>
+          <tbody id="market-body"></tbody>
+        </table>
+      </div>
+      <p class="fine table-fine">Klik judul kolom untuk mengurutkan. Return dihitung dari harga penutupan; RSI dan volatilitas memakai data harian. Volatilitas = deviasi standar return log 20 sesi × √252, disetahunkan.</p>
+    </div>
+  </section>
+
+  <section id="anatomi" class="section" aria-labelledby="anatomi-title">
+    <header class="section-head">
+      <p class="kicker">Indikator &amp; uji strategi</p>
+      <h2 id="anatomi-title">Anatomi <span id="anatomi-sym">EUR/USD</span></h2>
+    </header>
+    <div class="split">
+      <div class="panel stats-panel">
+        <h3>Statistik instrumen</h3>
+        <dl id="stat-grid" class="stat-grid"></dl>
+        <h3 class="level-title">Level kunci</h3>
+        <ul id="level-list" class="levels"></ul>
+      </div>
+      <div class="anatomi-side">
+      <div class="panel backtest-panel">
+        <div class="panel__head">
+          <div>
+            <p class="kicker">Aturan: MA20 × MA50</p>
+            <h3>Uji strategi</h3>
+          </div>
+          <span class="badge badge--muted" id="bt-meta">—</span>
+        </div>
+        <p id="bt-desc" class="fine">—</p>
+        <div id="bt-metrics" class="bt-metrics"></div>
+        <div id="bt-chart" class="bt-chart" role="img" aria-label="Kurva ekuitas uji strategi"></div>
+        <div class="bt-legend">
+          <span><i class="sw sw--strat"></i>Strategi MA20/50</span>
+          <span><i class="sw sw--hold"></i>Beli &amp; tahan</span>
+        </div>
+        <details id="bt-trades-wrap" class="data-details">
+          <summary id="bt-trades-sum">Daftar trade</summary>
+          <div id="bt-trades" class="table-scroll"></div>
+        </details>
+        <p class="fine">Asumsi: masuk/keluar di harga penutupan saat MA20 di atas/di bawah MA50, biaya 0,1% per transaksi, tanpa leverage, dividen, pajak, atau slippage. Kinerja masa lalu bukan jaminan kinerja mendatang.</p>
+      </div>
+      <div class="panel recent-panel">
+        <div class="panel__head">
+          <div>
+            <p class="kicker">Data harian</p>
+            <h3>Sesi terakhir <span id="recent-sym">—</span></h3>
+          </div>
+          <span id="recent-meta" class="badge badge--muted">—</span>
+        </div>
+        <div id="recent-table" class="table-scroll"></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="korelasi" class="section" aria-labelledby="korelasi-title">
+    <header class="section-head">
+      <p class="kicker">Hubungan antar pasar</p>
+      <h2 id="korelasi-title">Korelasi &amp; risiko</h2>
+    </header>
+    <div class="split">
+      <div class="panel corr-panel">
+        <div class="panel__head">
+          <div><h3>Matriks korelasi</h3></div>
+          <span id="corr-meta" class="badge badge--muted">—</span>
+        </div>
+        <p id="corr-insight" class="fine">—</p>
+        <div id="corr-wrap" class="table-scroll corr-wrap"></div>
+        <div class="corr-legend" aria-hidden="true">
+          <span>−1</span><i class="corr-ramp corr-ramp--neg"></i><span>0</span><i class="corr-ramp corr-ramp--pos"></i><span>+1</span>
+        </div>
+        <p class="fine">Pearson pada return harian sesi bersama terakhir. Korelasi bisa berubah cepat, terutama saat pasar stress.</p>
+        <div id="corr-extremes" class="corr-extremes" aria-label="Pasangan korelasi tertinggi dan terendah"></div>
+      </div>
+
+      <div id="risiko" class="panel risk-panel">
+        <header class="panel__head">
+          <div>
+            <p class="kicker">Ukuran posisi</p>
+            <h2 id="risiko-title">Kalkulator risiko</h2>
+          </div>
+          <span id="risk-ctx" class="badge badge--muted">—</span>
+        </header>
+        <form id="risk-form" class="risk-form" novalidate>
+          <label>Modal (mata uang akun)<input id="rk-modal" type="number" inputmode="decimal" min="0" step="any" value="10000000" required></label>
+          <label>Risiko per trade (%)<input id="rk-risk" type="number" inputmode="decimal" min="0" step="any" value="1" required></label>
+          <label>Mata uang akun
+            <select id="rk-account">
+              <option value="IDR">IDR — Rupiah</option>
+              <option value="USD">USD — Dolar AS</option>
+            </select>
+          </label>
+          <label>Harga entry<input id="rk-entry" type="number" inputmode="decimal" min="0" step="any" required></label>
+          <label>Stop loss<input id="rk-sl" type="number" inputmode="decimal" min="0" step="any" required></label>
+          <label>Take profit (opsional)<input id="rk-tp" type="number" inputmode="decimal" min="0" step="any"></label>
+          <div class="risk-actions">
+            <button type="submit" class="btn btn--primary">Hitung</button>
+            <button type="button" id="rk-ai" class="btn btn--ghost">Saran long dari ATR</button>
+          </div>
+        </form>
+        <div id="risk-result" class="risk-result" aria-live="polite">—</div>
+        <p id="risk-hint" class="fine">—</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodologi" class="section" aria-labelledby="metode-title">
+    <header class="section-head">
+      <p class="kicker">Baca dulu, baru percaya angka</p>
+      <h2 id="metode-title">Metodologi &amp; batasan</h2>
+    </header>
+    <div class="panel method-panel">
+      <div class="method-grid">
+        <div class="method-col">
+          <h3>Cara skor dihitung</h3>
+          <ol class="method-list">
+            <li><strong>Harga vs MA20 (maks ±20):</strong> di atas MA20 sebesar &gt;0,15% = +20; di bawah &gt;0,15% = −20.</li>
+            <li><strong>MA20 vs MA50 (maks ±20):</strong> MA20 &gt; MA50 sebesar &gt;0,10% = +20; sebaliknya −20.</li>
+            <li><strong>Garis MACD vs nol (maks ±20):</strong> MACD(12,26,9) di atas nol &gt;0,05% harga = +20; di bawah = −20.</li>
+            <li><strong>Perubahan histogram MACD (maks ±10):</strong> histogram melebar &gt;0,02% harga = +10; menyempit = −10.</li>
+            <li><strong>RSI(14) (maks ±15):</strong> &gt;70 = −15 (overbought), &lt;30 = +15 (oversold), 55–70 = +10, 30–45 = −10, 45–55 = 0.</li>
+            <li><strong>Momentum 5 sesi (maks ±15):</strong> return 5 sesi &gt;+0,25% = +15; &lt;−0,25% = −15.</li>
+          </ol>
+          <p class="fine">Total dibatasi −100 s.d. +100. Label: ≥ +30 <em>BELI</em>, ≤ −30 <em>JUAL</em>, sisanya <em>NETRAL</em>. Kekuatan: |skor| ≥ 55 kuat, ≥ 30 sedang. Ambang ini pilihan desain, bukan hasil optimasi atau probabilitas statistik.</p>
+        </div>
+        <div class="method-col">
+          <h3>Yang tidak dilakukan model ini</h3>
+          <ul class="method-list">
+            <li>Tidak membaca order book, berita, laporan keuangan, sentimen, atau data intraday.</li>
+            <li>Tidak menyesuaikan dividen, stock split, pajak, slippage, atau likuiditas.</li>
+            <li>Uji strategi bekerja pada harga penutupan dan mengabaikan antrean order; hasil nyata bisa berbeda.</li>
+            <li>Skor komposit adalah ringkasan aturan, bukan probabilitas, target harga, atau rekomendasi.</li>
+          </ul>
+          <h3>Sumber data</h3>
+          <p id="source-summary" class="fine">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="ai" class="panel ai-panel">
+      <details id="ai-details" class="ai-details">
+        <summary>Panel AI — pakai endpoint milikmu sendiri <span class="badge badge--gold">opsional</span></summary>
+        <p class="fine">Panel ini memanggil endpoint <em>OpenAI-compatible</em> milikmu (mis. Groq atau Gemini lewat gateway-mu). URL, model, dan API key hanya disimpan di <code>localStorage</code> browser ini dan dikirim langsung dari browser ke endpoint pilihanmu saat kamu menekan tombol ringkasan.</p>
+        <p class="warn">Jangan pakai API key utama di situs publik: key di browser bisa dibaca siapa pun yang membuka halaman. Pakai key khusus berkuota kecil dan batasi penggunaannya di penyedia layananmu.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn--ghost btn--sm" data-ai-preset="groq">Preset Groq</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-ai-preset="gemini">Preset Gemini</button>
+        </div>
+        <form id="ai-form" class="form-grid">
+          <label>Base URL endpoint<input id="ai-url" type="url" placeholder="https://api.contoh.com/v1" autocomplete="off"></label>
+          <label>Model<input id="ai-model" type="text" placeholder="nama-model" autocomplete="off"></label>
+          <label>API key<input id="ai-key" type="password" placeholder="sk-…" autocomplete="off"></label>
+          <div class="btn-row">
+            <button type="submit" class="btn btn--primary btn--sm">Simpan lokal</button>
+            <button type="button" id="ai-clear" class="btn btn--ghost btn--sm">Hapus</button>
+            <button type="button" id="ai-ask" class="btn btn--ghost btn--sm">Minta ringkasan AI</button>
+          </div>
+        </form>
+        <p id="ai-status" class="status" role="status" aria-live="polite"></p>
+        <div id="ai-result" class="ai-result"></div>
+      </details>
+    </div>
   </section>
 </main>
 
-<footer>
-  <p><strong>Disclaimer:</strong> TRENDARA adalah alat bantu analisis teknikal untuk edukasi.
-  Data forex adalah kurs referensi harian ECB (Frankfurter API), bukan harga eksekusi broker.
-  Data saham berlabel DEMO adalah data contoh hasil generate, bukan harga pasar.
-  Tidak ada indikator yang bisa memprediksi pasar secara pasti; trading forex &amp; saham berisiko
-  kehilangan modal. Ini bukan saran keuangan, bukan rekomendasi beli/jual.</p>
-  <p>TRENDARA · vanilla HTML/CSS/JS · tanpa build step</p>
+<footer class="footer">
+  <div class="footer__inner">
+    <p><strong>Disclaimer.</strong> TRENDARA adalah alat bantu analisis teknikal untuk edukasi,
+    <strong>bukan prediksi pasti, bukan jaminan profit, dan bukan saran keuangan</strong>.
+    Data valas adalah kurs referensi harian ECB via Frankfurter — bukan harga eksekusi broker dan bukan tick real-time.
+    Data saham/indeks adalah snapshot riwayat harian Yahoo Finance yang tidak diperbarui otomatis di browser.
+    Data impor CSV adalah milik pengguna dan tersimpan lokal di browser ini.
+    Trading forex dan saham berisiko kehilangan modal; keputusan sepenuhnya tanggung jawab pengguna.</p>
+    <p class="footer__meta">TRENDARA · vanilla HTML/CSS/JS · tanpa build step · <a href="#metodologi">Metodologi</a></p>
+  </div>
 </footer>
 
-<script src="app.js?v=1"></script>
+<dialog id="import-dialog" class="dialog" aria-labelledby="import-title">
+  <form method="dialog" class="dialog__form">
+    <header class="dialog__head">
+      <h2 id="import-title">Impor CSV saham</h2>
+      <button class="icon-btn" value="cancel" aria-label="Tutup dialog" formnovalidate>×</button>
+    </header>
+    <p class="fine">Kolom <code>Date</code>/<code>Tanggal</code> dan <code>Close</code>/<code>Tutup</code> wajib;
+    <code>Open</code>, <code>High</code>, <code>Low</code>, <code>Volume</code> opsional. Pemisah koma, titik koma, atau tab.
+    Minimal 60 baris harian, satu baris per sesi. Data disimpan di browser ini saja dan tidak dikirim ke mana pun.</p>
+    <p><a class="link" href="data/contoh-impor.csv" download>Unduh contoh CSV (BBCA, 2 tahun)</a></p>
+    <label class="file-drop" id="file-drop">
+      <input id="csv-file" type="file" accept=".csv,.txt,text/csv">
+      <span>Pilih file CSV atau taruh di sini</span>
+    </label>
+    <p id="import-status" class="status" role="status" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" id="import-remove" class="btn btn--ghost" hidden>Hapus data impor</button>
+      <button class="btn btn--ghost" value="cancel">Tutup</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">TRENDARA membutuhkan JavaScript untuk menggambar chart dan menghitung indikator. Aktifkan JavaScript di browser ini.</div>
+</noscript>
+
+<script src="data/market-data.js"></script>
+<script src="analysis.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
