@@ -1,0 +1,12 @@
+{
+  "name": "trendara-forex-saham",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TRENDARA — meja analisis teknikal forex & saham IDX; statis, tanpa dependensi",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/analysis.test.js",
+    "data": "node scripts/fetch-market-data.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}
