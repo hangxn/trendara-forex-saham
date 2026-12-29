@@ -337,7 +337,6 @@ if (typeof document !== "undefined") {
   /* panel AI: konfigurasi endpoint milik user, tersimpan lokal saja */
   const AI_KEY = "trendara-ai-config";
   const AI_PRESETS = {
-    openrouter: { url: "https://openrouter.ai/api/v1", model: "nvidia/nemotron-3.5-lightning:free" },
     groq: { url: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
     gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.5-flash" },
   };
@@ -354,6 +353,7 @@ if (typeof document !== "undefined") {
   function loadAIConfig() {
     try {
       const c = JSON.parse(localStorage.getItem(AI_KEY) || "{}");
+      if ((c.url || "").includes("openrouter.ai")) { localStorage.removeItem(AI_KEY); return; }
       $("ai-url").value = c.url || ""; $("ai-model").value = c.model || "";
       $("ai-key").value = c.key || "";
       if (c.url) $("ai-status").textContent = "Konfigurasi AI tersimpan lokal di browser ini.";

@@ -34,7 +34,7 @@ Website ini **tidak terhubung langsung ke Muse**. Token Muse bukan API key
 dan tidak bisa ditempel ke website mana pun.
 
 Panel AI di halaman hanya memanggil **endpoint OpenAI-compatible milikmu
-sendiri** (misalnya Gemini/Groq/OpenRouter lewat gateway-mu). Base URL, model,
+sendiri** (misalnya Gemini/Groq lewat gateway-mu). Base URL, model,
 dan API key yang kamu isi tersimpan **lokal di browser** (`localStorage`),
 tidak dikirim ke server TRENDARA (memang tidak ada servernya).
 
